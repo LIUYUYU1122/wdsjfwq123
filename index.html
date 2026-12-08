@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#faf6ef">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="梅零月珏 Minecraft 公会宣传页 —— 月色、梅影与一方庭院。">
+  <title>梅零月珏 · Minecraft 公会</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <!-- 背景光晕与粒子 -->
+  <div class="ambient" aria-hidden="true">
+    <span class="ambient__glow ambient__glow--rose"></span>
+    <span class="ambient__glow ambient__glow--jade"></span>
+    <span class="ambient__glow ambient__glow--gold"></span>
+    <span class="ambient__grid"></span>
+  </div>
+  <canvas class="particle-canvas" id="particleCanvas" aria-hidden="true"></canvas>
+
+  <!-- 顶部固定导航 -->
+  <header class="site-header" id="siteHeader">
+    <div class="nav-shell">
+      <a class="brand" href="#home" aria-label="返回首页">
+        <span class="brand__cube" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="brand__text">
+          <strong>梅零月珏</strong>
+          <small>PLUM MOON JADE · MC GUILD</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="页面导航">
+        <a class="nav-link is-active" href="#home" data-nav="home">首页</a>
+        <a class="nav-link" href="#about" data-nav="about">公会</a>
+        <a class="nav-link" href="#members" data-nav="members">成员</a>
+        <a class="nav-link" href="#server" data-nav="server">服务器</a>
+        <a class="nav-link" href="#contact" data-nav="contact">联系</a>
+      </nav>
+
+      <button class="menu-toggle" id="menuToggle" type="button"
+              aria-label="打开导航菜单" aria-expanded="false" aria-controls="mainNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ==================== 首屏 ==================== -->
+    <section class="hero" id="home">
+      <div class="hero__media">
+        <!-- 修改入口：首页大背景图。替换同名文件即可，建议 1920 × 1080 或更大。 -->
+        <img src="assets/images/hero-bg.svg" alt="梅零月珏月下庭院背景图" fetchpriority="high">
+      </div>
+      <div class="hero__veil" aria-hidden="true"></div>
+      <div class="hero__scanlines" aria-hidden="true"></div>
+      <span class="hero__float hero__float--one" aria-hidden="true"></span>
+      <span class="hero__float hero__float--two" aria-hidden="true"></span>
+
+      <div class="container hero__inner">
+        <div class="hero__copy">
+          <p class="eyebrow reveal">
+            <span class="eyebrow__dot"></span>
+            MINECRAFT GUILD <span class="eyebrow__slash">/</span> 梅月清和
+          </p>
+          <h1 class="hero__title reveal">
+            <span>梅零月珏</span>
+            <small>PLUM MOON JADE</small>
+          </h1>
+          <p class="hero__lead reveal">
+            在月色与梅香之间，我们慢慢建起一方庭院。<br>
+            这里不只是一个工会，更是一群愿意认真生活、认真建造的人。
+          </p>
+          <div class="hero__actions reveal">
+            <a class="btn btn--primary" href="#members">
+              <span>认识成员</span><span class="btn__arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="btn btn--ghost" href="#server">查看服务器</a>
+          </div>
+
+          <dl class="hero__stats reveal">
+            <div><dt>常驻成员</dt><dd>04<small>位</small></dd></div>
+            <div><dt>相伴时光</dt><dd>03<small>年+</small></dd></div>
+            <div><dt>庭院与建筑</dt><dd>120<small>+ 处</small></dd></div>
+          </dl>
+        </div>
+
+        <aside class="hero-side reveal" aria-label="服务器快捷信息">
+          <div class="hero-side__top">
+            <span class="status"><i></i>服务器开放中</span>
+            <span class="version">1.7.2-26.3</span>
+          </div>
+          <p class="hero-side__label">SERVER ADDRESS</p>
+          <div class="copy-line">
+            <strong id="heroIp">nb6666.xyz</strong>
+            <button class="copy-btn" type="button" data-copy-target="heroIp" aria-label="复制服务器地址">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8h11v11H8zM5 5h11v2H7v9H5z"/></svg>
+              复制
+            </button>
+          </div>
+          <div class="hero-side__tags">
+            <span>长期生存</span><span>东方庭院</span><span>建筑共创</span><span>友善社区</span>
+          </div>
+          <div class="hero-side__line"></div>
+          <p class="hero-side__note">.</p>
+        </aside>
+      </div>
+
+      <a class="scroll-hint" href="#about" aria-label="向下浏览">
+        <span>SCROLL TO EXPLORE</span><i></i>
+      </a>
+    </section>
+
+    <!-- ==================== 公会简介 ==================== -->
+    <section class="section about" id="about">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="section-kicker"><span>01</span> 关于公会 <em>/ ABOUT US</em></p>
+          <span class="section-head__line"></span>
+          <span class="section-head__meta">SINCE 2022 · 梅月为笺</span>
+        </div>
+
+        <div class="about__grid">
+          <div class="about__title reveal">
+            <h2>把月色，<br><em>砌进庭院。</em></h2>
+            <p class="stamp">BUILD · WANDER · BELONG</p>
+          </div>
+          <div class="about__copy reveal">
+            <p class="about__lead">
+              梅零月珏是一个以 <strong>长期生存</strong>、<strong>赤石科技</strong> 与
+              <strong>共创建筑</strong> 为核心的 Minecraft 公会。
+            </p>
+            <!-- 修改入口：公会简介正文。 -->
+            <p>
+              我们不急着追赶排行榜，比较悠闲......我不会写了交给ai吧awa：从第一株梅树，
+              到月色下的白墙黛瓦；从溪上小桥，到节日里点亮的灯笼。
+              无论你是建筑、生电、养老，还是第一次踏入方块世界的新朋友，
+              这里都有一处院落，等你落座。
+            </p>
+            <div class="tag-row">
+              <span># 长期生存</span><span># 抽象鬼畜</span><span># 建筑共创</span><span># 公平公正</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="features">
+          <article class="feature-card reveal">
+            <span class="feature-card__num">01</span>
+            <div class="feature-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32"><path d="M7 4h4v4H7zM10 8h4v4h-4zM13 11h4v4h-4zM17 14h4v4h-4zM21 17h4v4h-4zM23 4h3v3h-3zM4 21h5v4H4zM21 21h7v2h-7zM21 25h4v3h-4z"/></svg>
+            </div>
+            <h3>庭院与建造</h3>
+            <p>白墙黛瓦、梅影曲水。让每一处院落都能慢慢打磨，成为真正的归处。</p>
+          </article>
+          <article class="feature-card reveal">
+            <span class="feature-card__num">02</span>
+            <div class="feature-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32"><path d="M5 8h6v6H5zM13 8h6v6h-6zM21 8h6v6h-6zM9 16h6v6H9zM17 16h6v6h-6zM5 24h6v4H5zM21 24h6v4h-6zM13 25h6v3h-6z"/></svg>
+            </div>
+            <h3>红石与生电</h3>
+            <p>生电的机器别搞太过分，不然baitie给停掉就拉了qwq</p>
+          </article>
+          <article class="feature-card reveal">
+            <span class="feature-card__num">03</span>
+            <div class="feature-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32"><path d="M14 3h4v10h-4zM14 19h4v10h-4zM3 14h10v4H3zM19 14h10v4H19zM7 7h4v4H7zM21 7h4v4h-4zM7 21h4v4H7zM21 21h4v4h-4z"/></svg>
+            </div>
+            <h3>雅集与同游</h3>
+            <p>一起丸awa，自己丸太无聊了</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 成员 ==================== -->
+    <section class="section members" id="members">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="section-kicker"><span>02</span> 主要成员 <em>/ THE ROSTER</em></p>
+          <span class="section-head__line"></span>
+          <span class="section-head__meta">.</span>
+        </div>
+        <p class="section-lead reveal">
+          每一座庭院的背后，都站着一个愿意为月色留步的人awa。
+        </p>
+
+        <div class="member-grid">
+          <!-- ============================================================
+               成员卡片区
+               修改入口：复制一整个 <article class="member-card"> ... </article>
+               即可新增成员；删除整个 article 即可减少成员。
+               名字、职位、留言直接改文字；头像改 img 的 src。
+               ============================================================ -->
+          <article class="member-card reveal">
+            <span class="member-card__index">01</span>
+            <h3 class="member-card__name">egglesb</h3>
+            <div class="member-avatar">
+              <img src="assets/images/egg.jpg" alt="egglesb的方块头像">
+              <span class="member-avatar__shine" aria-hidden="true"></span>
+            </div>
+            <span class="member-card__role">会长</span>
+            <p class="member-card__message">“词穷了:(”</p>
+          </article>
+
+          <article class="member-card reveal">
+            <span class="member-card__index">02</span>
+            <h3 class="member-card__name">Mob0w0</h3>
+            <div class="member-avatar">
+              <img src="assets/images/mob.jpg" alt="Mob0w0的方块头像">
+              <span class="member-avatar__shine" aria-hidden="true"></span>
+            </div>
+            <span class="member-card__role">副会长</span>
+            <p class="member-card__message">“"Focus on what matters'”</p>
+          </article>
+
+          <article class="member-card reveal">
+            <span class="member-card__index">03</span>
+            <h3 class="member-card__name">chuanbuhuimc</h3>
+            <div class="member-avatar">
+              <img src="assets/images/cbh.jpg" alt="chunbuhuimc的方块头像">
+              <span class="member-avatar__shine" aria-hidden="true"></span>
+            </div>
+            <span class="member-card__role">建筑师</span>
+            <p class="member-card__message">“喵喵喵”</p>
+          </article>
+
+          <article class="member-card reveal">
+            <span class="member-card__index">04</span>
+            <h3 class="member-card__name">MengYingMeng</h3>
+            <div class="member-avatar">
+              <img src="assets/images/mym.jpg" alt="LuoMei 的方块头像">
+              <span class="member-avatar__shine" aria-hidden="true"></span>
+            </div>
+            <span class="member-card__role">建筑师</span>
+            <p class="member-card__message">“今天也要记得看月亮。”</p>
+          </article>
+          <!-- 成员卡片区结束 -->
+        </div>
+
+        <p class="members__tip reveal">
+          有杰出贡献可上榜
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== 大图与视频 ==================== -->
+    <section class="section showcase" id="showcase">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="section-kicker"><span>03</span> 光影记录 <em>/ BUILDS &amp; MOMENTS</em></p>
+          <span class="section-head__line"></span>
+          <span class="section-head__meta">点击大图可放大查看</span>
+        </div>
+
+        <div class="gallery-grid">
+          <figure class="gallery-card gallery-card--large reveal">
+            <button class="gallery-card__button" type="button"
+                    data-lightbox="assets/images/cxf.jpg" data-caption="主城 · 春宵坊">
+              <img src="assets/images/cxf.jpg" alt="梅影庭月下庭院占位图" loading="lazy">
+              <span class="gallery-card__overlay"></span>
+              <span class="gallery-card__meta"><small>BUILD 01 / COURTYARD</small><strong>主楼 · 春宵坊</strong></span>
+              <span class="asset-tag"> awa</span>
+            </button>
+          </figure>
+
+          <figure class="gallery-card reveal">
+            <button class="gallery-card__button" type="button"
+                    data-lightbox="assets/images/ysj.jpg" data-caption="月下 · 隅杉街">
+              <img src="assets/images/ysj.jpg" alt="珏月台水榭占位图" loading="lazy">
+              <span class="gallery-card__overlay"></span>
+              <span class="gallery-card__meta"><small>BUILD 02 / MOON TERRACE</small><strong>月下 · 隅杉街</strong></span>
+              <span class="asset-tag">awa</span>
+            </button>
+          </figure>
+
+          <figure class="gallery-card reveal">
+            <button class="gallery-card__button" type="button"
+                    data-lightbox="assets/images/rcsc.jpg" data-caption="工业 · 人才市场">
+              <img src="assets/images/rcsc.jpg" alt="落梅灯市长街占位图" loading="lazy">
+              <span class="gallery-card__overlay"></span>
+              <span class="gallery-card__meta"><small>BUILD 03 / PLUM STREET</small><strong>工业 · 人才市场</strong></span>
+              <span class="asset-tag">awa</span>
+            </button>
+          </figure>
+        </div>
+
+        <div class="video-block">
+          <div class="video-copy reveal">
+            <p class="section-kicker"><span>04</span> 宣传片 <em>/ GUILD TOUR</em></p>
+            <h2>一帧月色，<br>走进我们的庭院。</h2>
+            <p>
+              不知道放什么视频了qwq
+              随便凑合一下吧awa
+            </p>
+            <ul class="video-tips">
+              <li><span>01</span> 喵喵喵</li>
+              <li><span>02</span> baitie好帅</li>
+              <li><span>03</span> ヾ(≧▽≦*)o</li>
+            </ul>
+            <span class="inline-tag"> ·  guild-tour.mp4</span>
+          </div>
+          <div class="video-frame reveal">
+            <span class="corner corner--tl" aria-hidden="true"></span>
+            <span class="corner corner--br" aria-hidden="true"></span>
+            <!-- 修改入口：视频路径。替换 assets/video/guild-tour.mp4 或修改 source src。 -->
+            <video id="guildVideo" poster="assets/images/video-poster.svg" preload="none" playsinline>
+              <source src="assets/video/guild-tour.mp4" type="video/mp4">
+              你的浏览器不支持视频播放。
+            </video>
+            <button class="video-overlay" id="videoOverlay" type="button" aria-label="播放公会宣传片">
+              <span class="video-overlay__ring"><span class="video-overlay__play" aria-hidden="true"></span></span>
+              <span class="video-overlay__text">PLAY GUILD TOUR</span>
+            </button>
+            <span class="asset-tag asset-tag--corner">封面占位 · 替换 video-poster.svg</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 服务器 ==================== -->
+    <section class="section server" id="server">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="section-kicker"><span>05</span> 服务器 <em>/ SERVER INFO</em></p>
+          <span class="section-head__line"></span>
+          <span class="section-head__meta">长期生存 · 白名单制</span>
+        </div>
+
+        <div class="server__grid">
+          <div class="server-intro reveal">
+            <h2>一方庭院，<br><em>慢慢生活。</em></h2>
+            <!-- 修改入口：服务器介绍。 -->
+            <p>
+              一座慢慢生长的 Minecraft 社区。
+              造一间小屋，种一片花田，和熟悉的人一起，
+              把普通的日子过成喜欢的样子。
+            </p>
+            <p>
+             . 
+             .
+            </p>
+            <div class="server-tags">
+              <span>Java 1.21+</span><span>生存</span><span>养老</span><span>友好</span>
+            </div>
+          </div>
+
+          <div class="server-board reveal">
+            <p class="server-board__label">SERVER ADDRESS</p>
+            <div class="copy-line copy-line--large">
+              <strong id="serverIp">nb6666.xyz</strong>
+              <button class="copy-btn" type="button" data-copy-target="serverIp" aria-label="复制服务器地址">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8h11v11H8zM5 5h11v2H7v9H5z"/></svg>
+                复制
+              </button>
+            </div>
+            <dl class="server-facts">
+              <div><dt>游戏版本</dt><dd> Velocity 1.7.2-26.3</dd></div>
+              <div><dt>游玩模式</dt><dd>生存</dd></div>
+              <div><dt>加入方式</dt><dd>bilibili:白贴</dd></div>
+            </dl>
+            <div class="server-board__line"></div>
+            <p class="server-board__label">OFFICIAL WEBSITE</p>
+            <div class="copy-line copy-line--small">
+              <strong id="officialSite">qq群:1095275606</strong>
+              <button class="copy-btn" type="button" data-copy-target="officialSite" aria-label="复制官网地址">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8h11v11H8zM5 5h11v2H7v9H5z"/></svg>
+                复制
+              </button>
+            </div>
+            <p class="server-board__note">官网为预留展示位，纯文本展示，不跳转外部链接。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 联系方式 ==================== -->
+    <section class="section contact" id="contact">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="section-kicker"><span>06</span> 联系我们 <em>/ SAY HELLO</em></p>
+          <span class="section-head__line"></span>
+          <span class="section-head__meta">QQ 群 · 联系 QQ</span>
+        </div>
+
+        <div class="contact__grid">
+          <div class="contact-card contact-card--main reveal">
+            <p class="contact-card__eyebrow">GUILD QQ GROUP</p>
+            <h2>来庭院里坐坐。</h2>
+            <p>我在交流群里awa</p>
+            <div class="qq-number">
+              <span id="qqGroup">1095275606</span>
+              <button class="copy-btn copy-btn--light" type="button" data-copy-target="qqGroup" aria-label="复制 QQ 群号">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8h11v11H8zM5 5h11v2H7v9H5z"/></svg>
+                复制群号
+              </button>
+            </div>
+            <span class="contact-card__hint">.</span>
+          </div>
+
+          <div class="contact-side">
+            <div class="contact-card reveal">
+              <p class="contact-card__eyebrow">CONTACT QQ</p>
+              <h3>联系egglesb</h3>
+              <div class="contact-line">
+                <strong id="contactQq">114514</strong>
+                <button class="copy-btn" type="button" data-copy-target="contactQq" aria-label="复制联系 QQ">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8h11v11H8zM5 5h11v2H7v9H5z"/></svg>
+                  复制
+                </button>
+              </div>
+              <p>别打扰我睡觉 ψ(｀∇´)ψ</p>
+            </div>
+
+            <div class="contact-note reveal">
+              <span aria-hidden="true">✦</span>
+              <p>本站为纯静态宣传页，服务器是服务器，工会是工会，无任何不良影响本人表述观点仅字面含义，非引线，非水平。非反串，仅为个人恶意无任何
+                     衍生含义内容不代表任何其他团体个人，无任何隐喻、暗示、反串、链接、替换等想法。本人表述和相关意见，无任何虚假解释或伪造，皆为正本
+                     水平。观点及言论仅代表个人一应遵循的看法，非专业学术内容仅为个人心愿，部分内容仅为精神不代表实际，与本人所信任、父母亲朋、所在省
+                     市地区无关。如有不同观点或建议提出论断者，本言论不会有对任何群体的歧视，不会有任何提起对立的含义。本人认为如信息泄露、无专业团
+                     队、内容偏个人 想法，如有疑虑或议题泄漏，内容如有冒犯或误写，如有疑虑或违反信质疑本人——回复，因私信评论较多时可能影响其回复不
+                     代表无视。未回复也可能导致严重损害，本人使用字体为免责开源字体无任何恶意侵权行为，内容中出现他人均已模糊处理，如有侵权请证明该媒
+                     体作者会尽快 处理。本人要求读者勿一般，而愿意将错误线索，如需通过文字或标题或文章加以深入、回体、转化的含义，评论区网友意见绝非本
+                    人想法，不代表本人意愿，如有质疑则须不认可的内容慎重于用，绝非故意针对你个人，仍存在群体、团体、组织、本人神经天马行空，常常暴露
+                    常识，如有歧义或泄漏，本人勿坦</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 页脚 ==================== -->
+  <footer class="site-footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <span class="brand__cube brand__cube--small" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <div>
+          <strong>梅零月珏</strong>
+          <span>PLUM MOON JADE · MINECRAFT GUILD</span>
+        </div>
+      </div>
+      <p class="footer__quote">把月色，砌进庭院。</p>
+      <div class="footer__bottom">
+        <span>© <span id="year">2026</span> 梅零月珏 · 宣传页</span>
+        <a href="#home">回到顶部 ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 背景音乐开关与音频文件。替换 assets/audio/bgm.mp3 即可。 -->
+  <audio id="bgm" src="assets/audio/bgm.mp3" loop preload="none"></audio>
+  <button class="music-toggle" id="musicToggle" type="button"
+          aria-label="开启背景音乐" aria-pressed="false" title="背景音乐">
+    <span class="music-toggle__disc" aria-hidden="true">
+      <i></i><i></i><i></i>
+    </span>
+    <span class="music-toggle__text" id="musicLabel">音乐</span>
+  </button>
+
+  <!-- 动态歌词：只在音乐播放且歌词有内容时出现，位于页面底部中央，不拦截鼠标 -->
+  <div class="lyrics" id="lyrics" aria-hidden="true">
+    <div class="lyrics__body">
+      <p class="lyrics__current" id="lyricCurrent"></p>
+      <p class="lyrics__next" id="lyricNext"></p>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       歌词修改入口（重要）
+       1. 用记事本打开你下载的 .lrc 文件
+       2. 全选复制
+       3. 粘贴到下面 <script type="text/plain" id="lrcData"> 和 </script> 之间
+       4. 保存，刷新页面
+       支持格式：[00:12.34]歌词
+       下面是示例歌词，正式使用前请替换。
+       ============================================================ -->
+  <script type="text/plain" id="lrcData">
+[00:00.00]欢迎来访听听盘 www.ttpan.cc
+[ti:海浪]
+[ar:Deca Joins]
+[al:Go Slow]
+[by:]
+[offset:0]
+[00:00.00]海浪 (Wave) - Deca Joins
+[00:38.96]词：Deca Joins
+[01:17.93]曲：Deca Joins
+[01:56.89]盼着望着
+[01:59.82]但明天太远了
+[02:04.95]我还等待着被拖延的人生
+[02:13.87]我习惯了生活是沉闷和孤单的总和
+[02:24.29]我是个悲哀的空壳
+[02:46.76]我们走着顺着淡水河
+[02:55.33]趁着夜色我想吶喊却寂静无声
+[03:03.75]我想通了
+[03:06.85]我必须在沉沦和失望间选择
+[03:13.09]今晚的风没有颜色
+[03:53.98]这就是我的生活
+[03:58.06]太阳在坠落
+[04:00.21]海浪在发愁
+[04:02.37]不停地退后
+[04:10.64]这就是我的生活
+[04:14.85]太阳在坠落
+[04:16.75]海浪在发愁
+[04:19.06]不停地退后
+[04:27.37]这就是我的生活
+[04:31.48]太阳在坠落
+[04:33.74]海浪在发愁
+[04:35.71]不停地退后
+[04:44.10]这就是我的生活
+[04:48.21]太阳在坠落
+[04:50.15]海浪在发愁
+[04:52.21]不停地退后
+[05:00.80]这就是我的生活
+  </script>
+
+  <!-- 图片放大 -->
+  <div class="lightbox" id="lightbox" hidden>
+    <button class="lightbox__backdrop" type="button" data-close-lightbox aria-label="关闭图片预览"></button>
+    <div class="lightbox__panel" role="dialog" aria-modal="true" aria-label="图片预览">
+      <button class="lightbox__close" type="button" data-close-lightbox aria-label="关闭">×</button>
+      <img id="lightboxImage" alt="">
+      <p id="lightboxCaption"></p>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <div class="noscript">本站内容可直接浏览；启用 JavaScript 后可以体验粒子、图片放大和背景音乐。</div>
+  </noscript>
+</body>
+</html>
